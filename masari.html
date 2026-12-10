@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بداية الرحلة</title>
+<style>
+:root{--b:#0f766e;--bg:#f2f6f5;--c:#fff;--t:#1f2937;--m:#6b7280;--ok:#16a34a;--w:#f59e0b;--r:16px}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 Tahoma,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:90px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(135deg,#0f766e,#0891b2);color:#fff}
+h1{margin:0;font-size:22px}h2{margin:.2em 0 .5em;font-size:19px}
+main{max-width:760px;margin:auto;padding:12px}
+.pg{display:none}.pg.on{display:block;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:var(--c);border-radius:var(--r);padding:14px;margin:0 0 12px;box-shadow:0 2px 8px #0001}
+.hero{background:linear-gradient(135deg,#ecfeff,#f0fdf4)}
+.big{font-size:30px;font-weight:700;color:var(--b)}
+.bar{height:12px;background:#e5e7eb;border-radius:9px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#14b8a6,#22c55e);border-radius:9px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ul{list-style:none;margin:0;padding:0}
+.task{display:flex;align-items:center;gap:10px;padding:10px;margin:6px 0;background:#f9fafb;border-radius:12px;border-inline-start:5px solid var(--w);animation:in .35s ease both}
+.task.done{border-color:var(--ok);opacity:.65}.task.done b{text-decoration:line-through}
+.task.top{background:#fffbeb}
+.tx{flex:1;min-width:0}.tx small{display:block;color:var(--m);font-size:13px}
+.ck{position:relative;display:block}.ck input{position:absolute;opacity:0;width:34px;height:34px;margin:0}
+.ck span{display:block;width:34px;height:34px;border:3px solid var(--b);border-radius:10px;transition:.25s}
+.ck input:checked+span{background:var(--ok);border-color:var(--ok);animation:pop .4s}
+.ck input:checked+span::after{content:"✓";color:#fff;font-size:22px;display:block;text-align:center;line-height:28px}
+.ck input:focus-visible+span,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@keyframes pop{50%{transform:scale(1.35) rotate(8deg)}}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:8px 12px;background:#e5f4f1;color:var(--b);min-height:44px}
+.ac{display:flex;gap:2px}.ac button{padding:4px 8px;background:none}
+.pri,.fab{background:var(--b);color:#fff}.fab{background:#fff2;border:1px solid #fff6}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:#fff;box-shadow:0 -2px 10px #0002}
+nav button{flex:1;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;font-size:20px;padding:6px 0;min-height:60px;color:var(--m)}
+nav span{font-size:12px}nav .on{color:var(--b);font-weight:700;border-top:3px solid var(--b)}
+.tm{font-size:34px;text-align:center;font-variant-numeric:tabular-nums;color:var(--b)}
+.warn{background:#fef3c7}.ok{background:#dcfce7}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.days button{padding:4px;font-size:13px}.days .on{background:var(--b);color:#fff}
+.chip{font-size:12px;background:#e0f2fe;border-radius:8px;padding:1px 6px}
+.wd{display:inline-block;margin:3px;padding:6px 10px;background:#f1f5f9;border-radius:10px;font-size:15px}
+.lv0{opacity:.6}.lv1{background:#fef9c3}.lv2{background:#d9f99d}.lv3{background:#bbf7d0}.lv4{background:#86efac;font-weight:700}
+dialog{border:0;border-radius:var(--r);width:min(92vw,440px);padding:16px}dialog::backdrop{background:#0006}
+label{display:block;margin:8px 0;font-size:15px}input,select,textarea{width:100%;font:inherit;padding:8px;border:1px solid #cbd5e1;border-radius:10px;margin-top:2px}
+#toast{position:fixed;top:14px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#111827;color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transform:translateY(-20px);transition:.3s;pointer-events:none;z-index:9}
+#toast.s{opacity:1;transform:none}#toast.e{background:#b91c1c}
+.cf{position:fixed;pointer-events:none;font-size:20px;z-index:8;animation:cf .9s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+body{background:linear-gradient(#e6f4f1,#f2f6f5 220px)}
+header{flex-direction:column;align-items:flex-start;gap:0;padding:22px 18px 26px;border-radius:0 0 28px 28px;box-shadow:0 6px 18px #0f766e44}
+header h1{font-size:28px}header small{opacity:.85}
+.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px #0002}
+.c{text-align:center}
+.ring{--p:0;width:104px;height:104px;margin:8px auto;border-radius:50%;background:conic-gradient(#14b8a6 calc(var(--p)*1%),#e5e7eb 0);display:grid;place-items:center;transition:--p 1.2s ease}
+.ring b{width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px;color:var(--b)}
+.task{box-shadow:0 1px 3px #0001}.task:hover{background:#f0fdfa}
+.ka{border-color:#3b82f6}.kh{border-color:#f59e0b}.ks{border-color:#10b981}.km{border-color:#ef4444}.ke{border-color:#8b5cf6}.kb,.kk{border-color:#94a3b8}
+.task.done{border-color:var(--ok)!important}
+</style>
+</head>
+<body>
+<header><h1>بداية الرحلة 🚀</h1><small>خطوة كل يوم… والنجاح جاي</small></header>
+<main>
+<section id="today" class="pg on"></section>
+<section id="week" class="pg"></section>
+<section id="en" class="pg"></section>
+<section id="prog" class="pg"></section>
+<section id="bk" class="pg"></section>
+</main>
+<nav id="nav" aria-label="التنقل">
+<button data-p="today" class="on">🏠<span>اليوم</span></button>
+<button data-p="week">📅<span>الأسبوع</span></button>
+<button data-p="en">🔤<span>الإنجليزي</span></button>
+<button data-p="prog">📈<span>التقدم</span></button>
+<button data-p="bk">💾<span>نسخة</span></button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"><form id="f">
+<h2 id="dt">مهمة</h2>
+<label>المادة<select id="fs"><option value="ع">عربي</option><option value="ت">تاريخ</option><option value="ل">علوم</option><option value="ر">رياضة</option><option value="إ">إنجليزي</option></select></label>
+<label>اسم الدرس<input id="ft" required maxlength="80"></label>
+<label>التاريخ<input id="fd" type="date" required></label>
+<label>المدة المتوقعة (دقيقة)<input id="fm" type="number" min="5" max="300" value="45" required></label>
+<label>الأولوية<select id="fp"><option value="1">عالية</option><option value="2" selected>متوسطة</option><option value="3">منخفضة</option></select></label>
+<label>النوع<select id="fk"><option value="n">مذاكرة جديدة</option><option value="u">استكمال درس</option><option value="r">مراجعة</option><option value="x">حل تدريبات</option></select></label>
+<label>التصنيف<select id="fc"><option value="back">متراكم</option><option value="new">جديد</option><option value="rev">مراجعة</option></select></label>
+<label>الحالة<select id="fst"><option value="0">لم تبدأ</option><option value="1">قيد التنفيذ</option><option value="2">مكتملة</option><option value="3">مؤجلة</option></select></label>
+<div class="row"><button class="pri" type="submit">حفظ</button><button type="button" id="fx">إلغاء</button></div>
+</form></dialog>
+<script>
+'use strict';
+const KEY='masari_v1',START='2026-12-11',EXAM='2027-01-08',LAST='2027-01-07';
+const SUB={'ع':'عربي','ت':'تاريخ','ل':'علوم','ر':'رياضة','إ':'إنجليزي','ح':'احتياطي','ك':'كل المواد'};
+const LB={n:'مذاكرة جديدة',u:'استكمال',r:'مراجعة',x:'تدريبات'},ST=['لم تبدأ','قيد التنفيذ','مكتملة','مؤجلة'],CT={back:'متراكم',new:'جديد',rev:'مراجعة'};
+const Z={A1:'ع|الأدب: العصر الجاهلي|50',A2:'ع|الأدب: العصر الإسلامي|50',A3:'ع|الأدب: العصر الأموي|50',N1:'ع|النحو: كان وأخواتها|50',N2:'ع|النحو: أفعال الشروع والرجاء والمقاربة|45',N3:'ع|النحو: اسم الفاعل|45',N4:'ع|النحو: اسم المفعول|45',N5:'ع|النحو: صيغ المبالغة|45',N6:'ع|النحو: اسم الفعل|40',
+H1:'ت|مصر القديمة: ملامح من التاريخ|45',H2:'ت|مصر القديمة: الحياة الاقتصادية|45',H3:'ت|مصر القديمة: الحياة الاجتماعية|45',H4:'ت|مصر القديمة: الحياة الدينية|45',H5:'ت|مصر القديمة: الحياة الفكرية|45',
+S15:'ل|الوحدة 1 – الدرس 5|50',S17:'ل|الوحدة 1 – الدرس 7|50',S18:'ل|الوحدة 1 – الدرس 8|50',S19:'ل|الوحدة 1 – الدرس 9|50',S110:'ل|الوحدة 1 – الدرس 10|50',S21:'ل|الوحدة 2 – الدرس 1|50',S22:'ل|الوحدة 2 – الدرس 2|50',S23:'ل|الوحدة 2 – الدرس 3|50',S24:'ل|الوحدة 2 – الدرس 4|50',
+M1:'ر|الجبر: إشارة الدالة|60',M2:'ر|الجبر: تحديد نوع جذري المعادلة|60',M3:'ر|الجبر: متباينات الدرجة الثانية|60',M4:'ر|الهندسة: تشابه المثلثات|60',M5:'ر|الهندسة: تطبيقات التشابه في الدائرة|60',M6:'ر|مثلثات: القياس الستيني والدائري|60',M7:'ر|مثلثات: الدوال المثلثية|60',M8:'ر|مثلثات: الزاوية المنتسبة|60',M9:'ر|مثلثات: التمثيل البياني للدوال|60',M10:'ر|مثلثات: إيجاد الزاوية من نسبتها|60',M11:'ر|التناسب: المستقيمات المتوازية|60',M12:'ر|التناسب: منصفات الزوايا|60',
+ra:'ر|مراجعة: الزاوية الموجهة|30',rp:'ر|مراجعة: تشابه المضلعات ومساحتيهما|35',rcg:'ر|مراجعة: الأعداد المركبة وجذرا المعادلة وتكوينها|40',
+b1:'ع|مراجعة: الجناس التام والناقص والسجع|30',b2:'ع|مراجعة: التصريع والازدواج وحسن التقسيم|30',b3:'ع|مراجعة: الطباق والمقابلة|30',b4:'ع|مراجعة: التشبيه التمثيلي والضمني + الاستعارة|35',b5:'ع|مراجعة: أعمال المشتقات|30',b6:'ع|مراجعة: الحقيقة والمجاز + التشبيه (مفصل ومجمل وبليغ)|35',
+h1:'ت|مراجعة: الوحدة 1 (الحضارة ومصادرها وعوامل قيامها)|40',s1:'ل|مراجعة: الوحدة 1 – الدرسان 1 و2|30',s2:'ل|مراجعة: الوحدة 1 – الدروس 3 و4 و6|35',
+tm1:'ر|تثبيت: الجبر (إشارة الدالة، الجذران، المتباينات)|40',tg:'ر|تثبيت: تشابه المثلثات وتطبيقاته|40',tm2:'ر|تثبيت: حساب المثلثات (الدروس 2–6)|40',th:'ت|تثبيت: مصر القديمة (الحياة بأنواعها)|30',tn:'ع|تثبيت: النحو الجديد|30',ts:'ل|تثبيت: علوم الوحدتان|30',
+buf:'ح|احتياطي: تعويض أي درس متأخر|60',bf2:'ح|احتياطي: مراجعة أصعب درس عندك|45',bf3:'ح|احتياطي: مراجعة مادة تانية|45'};
+const PL=['M1 S15 b1','M2 A1 rp','M3 H1 h1','M4 S17 s1','M5 N1 ra','M6 H2 b2','M7 S18 rcg','M8 A2 s2','M9 N2 b3','M10 H3 tm1','M11 S19 b4','M12 A3 tg','N3 S110 tm2','H4 N4 tn','S21 H5 b5','N5 S22 th','N6 S23 b6','S24 ts','buf bf2 bf3'];
+const FW=[['ع','نحو: مراجعة كاملة',60,'حل نموذج امتحان نحو',45,'ل','ملخص علوم سريع',20],['ر','جبر + هندسة: القوانين والمسائل',60,'حل نموذج امتحان',50,'ت','ملخص تاريخ سريع',20],['ت','التاريخ: الوحدتان كاملتين',60,'أسئلة اختيار ومقالي',40,'ع','ملخص الأدب',20],['ل','العلوم: الوحدتان كاملتين',60,'أسئلة اختيار ومقالي',40,'ر','قوانين الجبر',20],['ع','أدب وبلاغة: مراجعة كاملة',60,'تدريبات استخراج الصور البلاغية',40,'ر','قوانين الهندسة',20],['ر','مثلثات + تناسب',60,'حل نموذج امتحان',50,'ل','ملخص علوم سريع',20],['ك','نموذج امتحان كامل (مادتك الأولى)',90,'تصحيحه وتسجيل الأخطاء',40,'ك','ورقة الأخطاء',20],['ك','مراجعة ورقة الأخطاء لكل المواد',60,'نموذج امتحان للمادة التانية',60,'ك','الملخصات',20],['ك','مراجعة خفيفة من الملخصات (لا جديد)',60,'أسئلة سريعة على الأخطاء المتكررة',30,'ك','تجهيز الأدوات + نوم مبكر',15]];
+const E=[
+["أصوات الحروف (a–h)","نطق أصوات a b c d e f g h مع كلمة لكل حرف","الضمائر: I / You (أنا / أنت)","سماع أصوات الحروف وتكرارها بصوت عالي","وصّل كل حرف بصوته + اكتب كلمات اليوم"],
+["أصوات الحروف (i–p)","نطق i j k l m n o p مع كلمة لكل حرف","الضمائر: He / She / It","سماع الحروف وكلمات اليوم","اختار الحرف الأول لكل كلمة"],
+["أصوات الحروف (q–z) والحروف المتحركة","نطق q r s t u v w x y z ثم a e i o u","الضمائر: We / They + مراجعة كل الضمائر","سماع الحروف المتحركة","اختيار الضمير المناسب (10 جمل)"],
+["دمج الأصوات: كلمات بحرف a","دمج 3 أصوات: c-a-t ← cat (cat, bag, man, map)","am مع I (I am)","سماع الكلمات وتهجّيها","اقرأ 10 كلمات + أكمل: I am ..."],
+["دمج الأصوات: e و i","دمج: bed, ten, pig, sit","is مع He / She / It","سماع الكلمات وتكرارها","أكمل: He is ... / She is ..."],
+["دمج الأصوات: o و u","دمج: box, hot, cup, bus","are مع You / We / They","سماع الكلمات وتكرارها","اختار am / is / are (10 جمل)"],
+["جمل بسيطة + اختبار تأسيسي","قراءة 5 جمل بسيطة (I am a boy. She is a teacher.)","مراجعة am / is / are وتكوين الجملة","سماع 5 جمل قصيرة","اختبار تأسيسي (15 سؤال) – سجّل درجتك"],
+["المفرد والجمع (1)","قراءة: book/books, cat/cats","جمع بإضافة s","سماع المفرد والجمع","حوّل 10 كلمات للجمع"],
+["المفرد والجمع (2)","قراءة: bus/buses, baby/babies, child/children","es و ies وأشهر الجموع الشاذة","سماع الكلمات","اختار المفرد أو الجمع (10 جمل)"],
+["a / an","قراءة: a book, an apple","قاعدة a قبل الصامت و an قبل المتحرك","سماع جمل فيها a / an","أكمل بـ a أو an (10 جمل)"],
+["the + مراجعة المفرد والجمع","قراءة: the sun, the moon","استخدام the (المعرّف)","سماع جمل قصيرة","أكمل بـ a / an / the (10 جمل)"],
+["Present Simple – إثبات (I/You/We/They)","قراءة جمل: I play football. They eat lunch.","Present Simple مع I/You/We/They","سماع جمل عن الروتين اليومي","كوّن 6 جمل من كلمات مبعثرة"],
+["Present Simple – He/She/It والنفي والأسئلة","قراءة: She reads. He does not play. Do you like...?","s مع He/She/It + do / does + not + الأسئلة","سماع أسئلة وإجابات قصيرة","حوّل 8 جمل لنفي وسؤال"],
+["تكوين جمل + اختبار أسبوعي","قراءة فقرة 4 جمل عن الروتين اليومي","مراجعة Present Simple والنفي والأسئلة","سماع فقرة قصيرة والإجابة","اختبار أسبوعي (20 سؤال) – سجّل درجتك"],
+["Question Words (1)","قراءة أسئلة: What is this? Where is he?","What / Where / Who","سماع أسئلة وإجابات","اختار كلمة السؤال (10 جمل)"],
+["Question Words (2)","قراءة: When / Why / How","When / Why / How + which / whose","سماع أسئلة وإجابات","كوّن 6 أسئلة"],
+["حروف الجر","قراءة: The book is on the table.","in / on / at / under / between / behind","سماع جمل عن أماكن الأشياء","أكمل بحرف الجر (10 جمل)"],
+["مفردات المدرسة والحياة اليومية + قطعة قصيرة","قراءة قطعة قصيرة عن المدرسة (5–6 جمل)","مراجعة am/is/are + Present Simple داخل القطعة","سماع القطعة","أسئلة فهم على القطعة (4 أسئلة)"],
+["Egypt's Heritage: مفردات (1)","قراءة وتهجّي كلمات الوحدة من كتابك","ربط الكلمات بجمل: This is a pyramid.","سماع نطق الكلمات من ملف الصوت","تدريبات المفردات في كتاب المدرسة"],
+["Egypt's Heritage: مفردات (2) وقراءة","قراءة القطعة الأولى من الوحدة (بدون تعجّل)","مراجعة القواعد داخل القطعة","سماع القطعة مع المتابعة بالنص","أسئلة فهم القطعة"],
+["تدريبات الوحدة + اختبار أسبوعي","قراءة القطعة مرة تانية بصوت عالي","مراجعة قواعد الأسبوعين","سماع جمل من الوحدة","تدريبات الوحدة + اختبار أسبوعي (20 سؤال)"],
+["مراجعة القواعد (1)","قراءة جمل من الأسابيع اللي فاتت","مراجعة: الضمائر، am/is/are، المفرد والجمع","سماع جمل متنوعة","تدريبات مراجعة (15 سؤال)"],
+["مراجعة القواعد (2) + المفردات","قراءة قطعة قصيرة","مراجعة: a/an/the، Present Simple، النفي والأسئلة","سماع قطعة","تدريبات مراجعة (15 سؤال) + اختبار كلمات"],
+["الترجمة","قراءة جمل عربي/إنجليزي","ترتيب الجملة الإنجليزية مقابل العربية","سماع جمل وفهم معناها","ترجم 10 جمل بسيطة (عربي ↔ إنجليزي)"],
+["الاختيار من متعدد","قراءة الأسئلة بعناية","مراجعة القواعد من خلال الاختيارات","سماع وحل أسئلة اختيار","حل 20 سؤال اختيار من متعدد"],
+["فهم القطع","قراءة قطعة من كتاب المدرسة","القواعد داخل القطعة","سماع القطعة","أسئلة فهم + استخراج كلمات"],
+["الكتابة","قراءة جمل نموذجية","كتابة جمل صحيحة (ضمير + فعل + مفعول)","سماع جمل وكتابتها (إملاء)","اكتب 6–8 جمل عن نفسك أو عن مصر"],
+["امتحان تجريبي","—","—","—","امتحان تجريبي كامل (60 دقيقة)، سجّل درجتك"],
+["تصحيح الأخطاء","قراءة الأخطاء بصوت عالي","فهم سبب كل خطأ من الامتحان التجريبي","سماع الجمل الصحيحة","إعادة حل الأسئلة الغلط"],
+["الامتحان النهائي لتحديد المستوى","—","—","—","اختبار نهائي (60 دقيقة) – سجّل درجتك وقارنها بالاختبار التأسيسي"]];
+const EN=E.map(x=>x[0]);
+const V={1:"apple=تفاحة|ball=كرة|cat=قطة|dog=كلب|egg=بيضة|fish=سمكة",2:"girl=بنت|hat=قبعة|ink=حبر|jam=مربى|kite=طائرة ورقية|lion=أسد",3:"queen=ملكة|rain=مطر|sun=شمس|tree=شجرة|van=سيارة نقل|zoo=حديقة حيوان",4:"bag=شنطة|man=رجل|mat=سجادة|cap=طاقية|pan=طاسة|bat=مضرب",5:"bed=سرير|ten=عشرة|red=أحمر|pig=خنزير|sit=يجلس|big=كبير",6:"box=صندوق|hot=ساخن|cup=كوب|bus=أتوبيس|run=يجري|top=قمة",7:"mother=أم|father=أب|brother=أخ|sister=أخت|friend=صديق|teacher=مدرّس",8:"book=كتاب|table=طاولة|chair=كرسي|door=باب|window=شباك|board=سبورة",9:"bus=أتوبيس|watch=ساعة يد|dish=طبق|baby=رضيع|child=طفل|day=يوم",10:"elephant=فيل|animal=حيوان|ant=نملة|umbrella=شمسية|hour=ساعة|uncle=عم / خال",11:"moon=قمر|sky=سماء|sea=بحر|earth=أرض|world=عالم|sun=شمس",12:"eat=يأكل|drink=يشرب|play=يلعب|read=يقرأ|write=يكتب|go=يذهب",13:"like=يحب|want=يريد|have=يملك|live=يعيش|work=يعمل|study=يذاكر",14:"morning=صباح|night=ليل|breakfast=فطار|lunch=غداء|dinner=عشاء|every day=كل يوم",15:"what=ماذا|where=أين|who=من|when=متى|why=لماذا|how=كيف",16:"which=أي|whose=لمن|how many=كم (عدد)|how much=بكم / كم|name=اسم|age=عمر",17:"in=في|on=على|at=عند|under=تحت|between=بين|behind=خلف",18:"school=مدرسة|class=فصل|lesson=درس|exam=امتحان|homework=واجب|student=طالب",19:"heritage=تراث|ancient=قديم|pyramid=هرم|temple=معبد|pharaoh=فرعون|museum=متحف",20:"tomb=مقبرة|statue=تمثال|history=تاريخ|culture=ثقافة|civilization=حضارة|visitor=زائر",21:"country=بلد|river=نهر|desert=صحراء|city=مدينة|tourist=سائح|visit=يزور",22:"before=قبل|after=بعد|always=دائمًا|never=أبدًا|often=غالبًا|sometimes=أحيانًا",23:"small=صغير|new=جديد|old=قديم / عجوز|cold=بارد|good=جيد|easy=سهل",24:"translate=يترجم|sentence=جملة|word=كلمة|meaning=معنى|answer=إجابة|question=سؤال",25:"choose=يختار|correct=صحيح|wrong=خطأ|true=صح|false=غلط|complete=يكمل",26:"passage=قطعة|main idea=الفكرة الرئيسية|paragraph=فقرة|title=عنوان|text=نص|find=يجد",27:"capital letter=حرف كبير|full stop=نقطة|comma=فاصلة|spell=يتهجى|copy=ينسخ|check=يراجع"};
+const WL=['لم تُحفظ','حفظتها','راجعتها 1','راجعتها 2','متقنة ✅'],WT=Object.values(V).reduce((a,x)=>a+x.split('|').length,0);
+const GR=[["الضمائر الشخصية",1],["am / is / are",4],["تكوين الجملة البسيطة",7],["المفرد والجمع",8],["a / an",10],["the",11],["Present Simple – إثبات",12],["Present Simple – نفي وأسئلة",13],["Question Words",15],["حروف الجر",17]];
+const BC="British Council LearnEnglish (learnenglish.britishcouncil.org) ← Grammar ← A1–A2";
+const gsrc=n=>n<=3?`شرح عربي: يوتيوب، ابحث: «شرح الضمائر الشخصية I you he she it we they للمبتدئين». تمارين: ${BC} ← ابحث عن Personal pronouns`:n<=7?`شرح عربي: يوتيوب، ابحث: «شرح am is are للمبتدئين». تمارين: ${BC} ← Present simple: 'to be' (learnenglish.britishcouncil.org/grammar/a1-a2-grammar/present-simple-be)`:n<=9?`شرح عربي: يوتيوب، ابحث: «شرح الجمع في الإنجليزي plural nouns». تمارين: ${BC} ← Plural nouns`:n<=11?`شرح عربي: يوتيوب، ابحث: «شرح a an the للمبتدئين». تمارين: ${BC} ← Articles: a, an, the`:n<=14?`شرح عربي: يوتيوب، ابحث: «شرح Present Simple للمبتدئين do does». تمارين: ${BC} ← Present simple`:n<=16?`شرح عربي: يوتيوب، ابحث: «شرح Question words للمبتدئين». تمارين: ${BC} ← Question words`:n==17?`شرح عربي: يوتيوب، ابحث: «شرح حروف الجر in on at للمبتدئين». تمارين: ${BC} ← Prepositions of place`:n<=21?"كتاب إنجليزي أولى ثانوي – وحدة Egypt's Heritage (الدرس + تدريبات الكتاب) + شرح الدرس على يوتيوب باسم الوحدة":"كتابك وأوراق الأسابيع اللي فاتت (راجع القواعد من قائمة القواعد ومن أخطائك)";
+const lsrc=n=>n<=7?"نطق: Google Translate (اكتب الكلمة واضغط 🔊) + Oxford Learner's Dictionaries (oxfordlearnersdictionaries.com) زر السماعة. كرّر كل كلمة 5 مرات.":n<=14?"استماع: LearnEnglish Kids (learnenglishkids.britishcouncil.org) ← Listen & Watch ← اختار فيديو أو أغنية قصيرة واسمعها مرتين":n<=21?"استماع: ملف الصوت المرفق بكتاب الإنجليزي (قطعة أو مفردات اليوم) + تابع النص بإصبعك":"استماع: ملف صوت الكتاب + إملاء 5 جمل (اسمع، اكتب، صحّح)";
+const rsrc=n=>n<=3?"قراءة ونطق: Starfall (starfall.com) ← ABCs / Learn to Read: اضغط الحرف واسمع صوته":n<=7?"قراءة ونطق: Starfall (starfall.com) ← Learn to Read + Oxford Learner's Dictionaries للنطق":n<=14?"قراءة: جمل اليوم + أمثلة صفحة القاعدة (BC LearnEnglish)":"قراءة: كتاب المدرسة / القطعة المحددة";
+const chk=n=>n<=7?"أقرأ كلمات اليوم بدون مساعدة: 5 من 6 صح، وأقول معنى كل ضمير/فعل. لو أقل: أعيد اليوم.":n<=14?"أحل تمرين اليوم وأجيب 8 من 10 على الأقل قبل ما أنتقل. لو أقل: أعيد الدرس.":n<=21?"أقرأ القطعة وأجاوب 3 من 4 أسئلة صح، وأقول معنى كلمات اليوم.":"أجيب 70% أو أكتر في تدريب اليوم، وأسجّل الأخطاء وأعيد حلّها.";
+const QZ=[7,14,21,28,30],DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const KC={'ع':'a','ت':'h','ل':'s','ر':'m','إ':'e','ح':'b','ك':'k'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const z=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());
+const pd=s=>new Date(s+'T00:00:00'),add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ed=n=>{const d=add(START,n-1);return d<EXAM?d:add(d,1)};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const todayR=iso(new Date()),D=todayR<START?START:todayR>EXAM?EXAM:todayR;
+let S,page='today',wo=0,enSel=null,editId=null;
+
+function seed(){let id=1;const t=[];const mk=(s,n,m,d,k,c,p)=>t.push({id:id++,s,t:n,d,m:+m,p,k,st:0,c,a:0});
+ PL.forEach((r,i)=>r.split(' ').forEach(c=>{const[s,n,m]=Z[c].split('|'),nw=/^[A-Z]/.test(c);mk(s,n,m,add(START,i),nw?'n':'r',nw?'back':'rev',nw||c=='ra'||c=='rp'?1:2)}));
+ FW.forEach((f,i)=>{const d=add('2026-12-30',i);mk(f[0],f[1],f[2],d,'r','rev',1);mk(f[0],f[3],f[4],d,'x','rev',1);mk(f[5],f[6],f[7],d,'r','rev',2)});
+ return{v:1,tasks:t,en:{},notes:{},timer:null,w:{},g:{},q:{}}}
+const norm=o=>{o.w=o.w||{};o.g=o.g||{};o.q=o.q||{};return o};
+function valid(o){return o&&Array.isArray(o.tasks)&&o.tasks.every(t=>t&&typeof t.t==='string'&&/^\d{4}-\d\d-\d\d$/.test(t.d)&&+t.m>0&&[0,1,2,3].includes(t.st))&&o.en&&typeof o.en==='object'&&o.notes&&typeof o.notes==='object'}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(valid(o))return norm(o);toast('بيانات محفوظة تالفة: بدأت نسخة جديدة',1)}}catch(e){toast('تعذّر قراءة البيانات المحفوظة',1)}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('فشل الحفظ! صدّر نسخة احتياطية',1)}}
+let tt;function toast(m,e){const t=$('#toast');t.textContent=m;t.className='s'+(e?' e':'');clearTimeout(tt);tt=setTimeout(()=>t.className='',2600)}
+function burst(el){if(RM||!el)return;const r=el.getBoundingClientRect();for(let i=0;i<14;i++){const s=document.createElement('span');s.className='cf';s.textContent=['⭐','🎉','✨','💚'][i%4];s.style.left=r.left+r.width/2+'px';s.style.top=r.top+'px';s.style.setProperty('--x',(Math.random()*240-120)+'px');s.style.setProperty('--y',(-40-Math.random()*140)+'px');document.body.append(s);setTimeout(()=>s.remove(),950)}}
+const on=d=>S.tasks.filter(t=>t.d===d).sort((a,b)=>a.p-b.p||a.id-b.id);
+const alld=d=>{const l=on(d);return l.length>0&&l.every(t=>t.st==2)};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const bar=p=>`<div class="bar"><i data-w="${p}"></i></div>`;
+function enDay(d){for(let n=1;n<=30;n++)if(ed(n)===d)return n;return 0}
+const enP=n=>pct((S.en[n]||[]).filter(Boolean).length,5);
+const row=(t,top)=>`<li class="task ${t.st==2?'done':''} k${KC[t.s]||'k'}" data-id="${t.id}"><label class="ck"><input type="checkbox" data-a="tg" ${t.st==2?'checked':''} aria-label="إنجاز ${esc(t.t)}"><span></span></label><div class="tx"><b>${esc(t.t)}</b><small>${SUB[t.s]||t.s} · ${CT[t.c]||''} · ${LB[t.k]} · ${t.m}د${t.a?` · فعلي ${t.a}د`:''} · ${ST[t.st]}</small></div><div class="ac"><button data-a="tm" aria-label="مؤقت">⏱</button><button data-a="ed" aria-label="تعديل">✎</button></div></li>`;
+function streak(){let n=0,d=alld(D)?D:add(D,-1);while(d>=START&&alld(d)){n++;d=add(d,-1)}return n}
+function sug(t){let b=add(D,0),bl=1e9;for(let i=0;i<7;i++){const d=add(D,i);if(d>LAST)break;const l=on(d).filter(x=>x.st!=2).reduce((a,x)=>a+x.m,0);if(l<bl){bl=l;b=d}}return b}
+function elapsed(){const T=S.timer;return T?T.acc+(T.run?(Date.now()-T.t0)/1000:0):0}
+const fmt=s=>z(Math.floor(s/60))+':'+z(Math.floor(s%60));
+function tmEnd(){const T=S.timer;if(!T)return;const e=elapsed(),t=S.tasks.find(x=>x.id==T.id);if(t&&e>=30){t.a=(t.a||0)+Math.max(1,Math.round(e/60));if(t.st==0)t.st=1;toast('اتسجّل '+Math.max(1,Math.round(e/60))+' دقيقة فعلية 👏')}S.timer=null;save()}
+function rToday(){const L=on(D),dn=L.filter(t=>t.st==2).length,n=enDay(D),ep=n?enP(n):0,rest=L.filter(t=>t.st!=2),top=rest.slice(0,3),oth=rest.slice(3),min=L.reduce((a,t)=>a+(t.a||0),0),od=S.tasks.filter(t=>t.d<todayR&&t.st!=2&&todayR>=START),T=S.timer,tk=T&&S.tasks.find(x=>x.id==T.id),h=new Date().getHours(),sk=streak();
+ $('#today').innerHTML=`<div class="card hero"><h2>${h<12?'صباح الخير':'مساء الخير'} 👋</h2><div>${new Date(D+'T00:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}${todayR<START?' (الخطة تبدأ الجمعة 11/12)':''}</div><div class="big">${Math.max(0,Math.ceil((pd(EXAM)-pd(todayR))/864e5))} يوم للامتحان</div>${sk?`<div>🔥 ${sk} يوم متتالي مكتمل</div>`:''}</div>
+ <div class="grid"><div class="card c">المذاكرة<div class="ring" data-p="${pct(dn,L.length)}"><b>${pct(dn,L.length)}%</b></div><small>${dn} من ${L.length} · فعلي ${min} د</small></div><div class="card c">الإنجليزي<div class="ring" data-p="${ep}"><b>${ep}%</b></div><small>${n?'يوم '+n+': '+EN[n-1]:'لا يوجد اليوم'}</small></div></div>
+ ${od.length?`<div class="card warn"><b>⏰ ${od.length} مهمة متأخرة</b> (مش هتتضاعف على بكرة)<ul>${od.slice(0,5).map(t=>`<li class="task" data-id="${t.id}"><div class="tx"><b>${esc(t.t)}</b><small>كانت ${t.d}</small></div><button data-a="mv" data-d="${sug(t)}">انقل لـ ${sug(t).slice(5)}</button></li>`).join('')}</ul></div>`:''}
+ ${tk?`<div class="card"><b>⏱ ${esc(tk.t)}</b><div class="tm" id="tmv">${fmt(elapsed())}</div><div class="row"><button class="pri" data-a="${T.run?'tp':'tgo'}">${T.run?'إيقاف مؤقت':'استكمال'}</button><button data-a="te">إنهاء وتسجيل</button></div></div>`:''}
+ <div class="card"><h2>🎯 مهام اليوم</h2><ul>${top.map(t=>row(t,1)).join('')||'<p>🎉 خلّصت كل مهام اليوم!</p>'}</ul>${oth.length?`<h2>باقي المهام</h2><ul>${oth.map(t=>row(t)).join('')}</ul>`:''}${dn?`<h2>✅ تمّت</h2><ul>${L.filter(t=>t.st==2).map(t=>row(t)).join('')}</ul>`:''}</div>
+ ${n?`<div class="card"><h2>🔤 إنجليزي اليوم (60 د)</h2><p>${EN[n-1]}</p><button class="pri" data-a="goen" data-n="${n}">افتح خطة اليوم</button></div>`:''}
+ <div class="card ${L.length&&dn==L.length?'ok':''}"><h2>🌙 ملخص اليوم</h2><p>${dn} مهمة خلصت، ${L.length-dn} فاضلة. ${L.length&&dn==L.length?'يوم ممتاز، ارتاح! 🎉':rest.length?'بكرة هنكمل: '+(on(add(D,1))[0]?.t||'—'):''}</p><label>ملاحظة اليوم<textarea id="nt" rows="2">${esc(S.notes[D]||'')}</textarea></label></div>`}
+function rWeek(){const b=add(D,-((pd(D).getDay()+1)%7)+wo*7);let h=`<div class="row"><button data-a="wk" data-o="-1">→ السابق</button><button data-a="wk" data-o="0">هذا الأسبوع</button><button data-a="wk" data-o="1">التالي ←</button></div>`;
+ for(let i=0;i<7;i++){const d=add(b,i),L=on(d),w=pd(d).getDay();h+=`<div class="card"><b>${DN[w]} ${d.slice(5)}</b> ${[6,0,2,3].includes(w)?'<span class="chip">درس خارجي (ساعتين محجوزتين)</span>':''}${d===EXAM?'<span class="chip">الامتحان 🎓</span>':''}<ul>${L.map(t=>row(t)).join('')||'<small>لا مهام</small>'}</ul><small>${L.reduce((a,t)=>a+t.m,0)} دقيقة متوقعة</small></div>`}
+ $('#week').innerHTML=h}
+function rEn(){const sel=enSel||enDay(D)||1;enSel=sel;let g='<div class="days">';for(let n=1;n<=30;n++)g+=`<button data-a="goen" data-n="${n}" class="${n==sel?'on':''}">${n}${QZ.includes(n)?'📝':''}<br>${enP(n)}%</button>`;g+='</div>';
+ const e=E[sel-1],c=S.en[sel]||[],ws=V[sel]?V[sel].split('|').map(x=>x.split('=')):[];
+ const tk=[['قراءة ونطق',15,e[1],rsrc(sel)],['كلمات',10,ws.length?'حفظ 6 كلمات جديدة (تحت) + مراجعة كلمات الأمس':'مراجعة كل الكلمات اللي حفظتها','نطق: oxfordlearnersdictionaries.com (زر السماعة) أو Google Translate 🔊'],['قواعد',15,e[2],'قواعد: '+gsrc(sel)],['استماع',10,e[3],lsrc(sel)],['تدريبات',10,e[4],'من نفس مصدر القواعد (تمارين الصفحة) وسجّل درجتك']];
+ const wd=Object.keys(S.w).filter(k=>S.w[k]>=4).length,gm=GR.filter((r,i)=>(S.g[i]||[])[2]).length;
+ $('#en').innerHTML=`<div class="card"><h2>خطة الإنجليزي: 30 يوم (ساعة أول اليوم)</h2>${bar(pct(Object.keys(S.en).reduce((a,k)=>a+S.en[k].filter(Boolean).length,0),150))}${g}</div>
+ <div class="card"><h2>يوم ${sel} – ${ed(sel).slice(5)}: ${esc(e[0])}</h2><ul>${tk.map((t,i)=>`<li class="task ${c[i]?'done':''}"><label class="ck"><input type="checkbox" data-a="en" data-n="${sel}" data-i="${i}" ${c[i]?'checked':''} aria-label="${t[0]}"><span></span></label><div class="tx"><b>${t[0]} (${t[1]}د): ${esc(t[2])}</b><small>${esc(t[3])}</small></div></li>`).join('')}</ul><p>✔ كيف أعرف إني فهمت: ${chk(sel)}</p>${QZ.includes(sel)?`<label>درجتي في اختبار اليوم<input type="number" id="qs" min="0" value="${S.q[sel]??''}"></label>`:''}</div>
+ ${ws.length?`<div class="card"><h2>🔤 كلمات اليوم (اضغط الكلمة لتغيير مستواها)</h2>${ws.map(([a,b])=>{const k=sel+':'+a,l=S.w[k]||0;return `<button class="wd lv${l}" data-a="wd" data-w="${esc(k)}">${esc(a)} = ${esc(b)}<small> · ${WL[l]}</small></button>`}).join('')}<p><small>متقنة: ${wd} من ${WT} كلمة. المستويات: حفظتها ← مراجعة 1 (بعد يوم) ← مراجعة 2 (بعد 3 أيام) ← متقنة (بعد 7 أيام).</small></p></div>`:''}
+ <div class="card"><h2>📘 القواعد (${gm} من ${GR.length} متقنة)</h2><ul>${GR.map((r,i)=>`<li class="task"><div class="tx"><b>${r[0]}</b><small>يوم ${r[1]}</small></div>${['فهمتها','تمارين','أتقنتها'].map((l,j)=>`<label style="margin:0 4px;font-size:12px"><input type="checkbox" style="width:auto" data-a="gr" data-i="${i}" data-j="${j}" ${(S.g[i]||[])[j]?'checked':''}> ${l}</label>`).join('')}</li>`).join('')}</ul></div>`}
+function rProg(){const T=S.tasks,dn=T.filter(t=>t.st==2),bk=T.filter(t=>t.c=='back');let h=`<div class="card"><h2>الإجمالي</h2><div class="big">${pct(dn.length,T.length)}%</div>${bar(pct(dn.length,T.length))}<p>مكتملة ${dn.length} · متبقية ${T.length-dn.length}<br>الدروس المتراكمة المنتهية: ${bk.filter(t=>t.st==2).length} من ${bk.length}</p></div><div class="card"><h2>كل مادة</h2>`;
+ ['ع','ت','ل','ر'].forEach(s=>{const a=T.filter(t=>t.s==s);h+=`${SUB[s]}: ${a.filter(t=>t.st==2).length}/${a.length}${bar(pct(a.filter(t=>t.st==2).length,a.length))}`});
+ const wk=add(D,-6),mins=T.filter(t=>t.d>=wk&&t.d<=D).reduce((a,t)=>a+(t.a||0),0),ens=Object.keys(S.en).filter(k=>S.en[k].every(Boolean)&&S.en[k].length==5).length;
+ $('#prog').innerHTML=h+`</div><div class="card"><h2>الإنجليزي</h2>${bar(pct(ens,30))}${ens} يوم مكتمل من 30<br>كلمات متقنة: ${Object.keys(S.w).filter(k=>S.w[k]>=4).length} من ${WT}<br>قواعد متقنة: ${GR.filter((r,i)=>(S.g[i]||[])[2]).length} من ${GR.length}</div><div class="card"><h2>ملخص آخر 7 أيام</h2><p>وقت المذاكرة الفعلي: ${mins} دقيقة · وقت اليوم: ${on(D).reduce((a,t)=>a+(t.a||0),0)} دقيقة</p></div>`}
+function rBk(){$('#bk').innerHTML=`<div class="card"><h2>💾 نسخة احتياطية</h2><p>بياناتك محفوظة تلقائياً على جهازك فقط (بدون مزامنة سحابية). صدّر نسخة من وقت لآخر.</p><div class="row"><button class="pri" data-a="exp">تصدير JSON</button><label class="chip" style="padding:10px">استيراد<input type="file" id="imp" accept=".json,application/json" style="display:none"></label></div></div>`}
+function render(){S&&({today:rToday,week:rWeek,en:rEn,prog:rProg,bk:rBk}[page])();$$('.ring').forEach(r=>requestAnimationFrame(()=>r.style.setProperty('--p',r.dataset.p)));$$('.bar i').forEach(i=>requestAnimationFrame(()=>i.style.width=i.dataset.w+'%'))}
+function go(p){page=p;$$('.pg').forEach(e=>e.classList.toggle('on',e.id==p));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p==p));render()}
+function openD(t,d){editId=t?t.id:null;$('#dt').textContent=t?'تعديل مهمة':'مهمة جديدة';const v=t||{s:'ع',t:'',d:d||D,m:45,p:2,k:'n',c:'new',st:0};[['s','s'],['t','t'],['d','d'],['m','m'],['p','p'],['k','k'],['c','c'],['st','st']].forEach(([a,b])=>$('#f'+a).value=v[b]);$('#dlg').showModal();$('#ft').focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-p],#add,#fx');if(!b)return;if(b.dataset.p)return go(b.dataset.p);if(b.id=='add')return openD(null);if(b.id=='fx')return $('#dlg').close();
+ const a=b.dataset.a,li=b.closest('[data-id]'),t=li&&S.tasks.find(x=>x.id==li.dataset.id);
+ if(a=='ed'&&t)openD(t);else if(a=='rm'&&t){if(confirm('حذف «'+t.t+'»؟')){S.tasks=S.tasks.filter(x=>x!==t);if(S.timer&&S.timer.id==t.id)S.timer=null;save();render();toast('اتحذفت')}}
+ else if(a=='tm'&&t){tmEnd();S.timer={id:t.id,acc:0,run:true,t0:Date.now()};save();go('today');toast('بدأ المؤقت ⏱')}
+ else if(a=='tp'){S.timer.acc=elapsed();S.timer.run=false;save();render()}else if(a=='tgo'){S.timer.t0=Date.now();S.timer.run=true;save();render()}else if(a=='te'){tmEnd();render()}
+ else if(a=='wd'){S.w[b.dataset.w]=((S.w[b.dataset.w]||0)+1)%5;save();render()}else if(a=='mv'&&t){t.d=b.dataset.d;t.st=t.st==3?0:t.st;save();render();toast('اتنقلت لـ '+t.d)}
+ else if(a=='wk'){wo=b.dataset.o=='0'?0:wo+ +b.dataset.o;render()}else if(a=='goen'){enSel=+b.dataset.n;go('en')}else if(a=='exp'){try{const u=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'})),k=document.createElement('a');k.href=u;k.download='masari-backup-'+todayR+'.json';k.click();toast('اتصدّرت النسخة ✅')}catch(x){toast('فشل التصدير',1)}}});
+document.addEventListener('change',e=>{const c=e.target,a=c.dataset.a;if(a=='tg'){const t=S.tasks.find(x=>x.id==c.closest('[data-id]').dataset.id);t.st=c.checked?2:0;save();if(c.checked){burst(c);toast(['أحسنت! 🔥','كمّل كده يا بطل 💪','مهمة وخلصت ✅'][Math.floor(Math.random()*3)]);if(alld(t.d))setTimeout(()=>{burst(c);toast('🎉 خلّصت كل مهام اليوم!')},700)}setTimeout(render,450)}
+ else if(a=='en'){const n=c.dataset.n,v=S.en[n]||[0,0,0,0,0];v[c.dataset.i]=c.checked?1:0;S.en[n]=v;save();if(c.checked){burst(c);toast('تمام! كمّل 💪')}setTimeout(render,450)}
+ else if(a=='gr'){const v=S.g[c.dataset.i]||[0,0,0];v[c.dataset.j]=c.checked?1:0;S.g[c.dataset.i]=v;save();if(c.checked)burst(c);setTimeout(render,300)}else if(c.id=='imp'){const f=c.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!valid(o))throw 0;if(confirm('هيتم استبدال بياناتك الحالية بالنسخة دي. متأكد؟')){S=norm(o);save();render();toast('اتستوردت النسخة ✅')}}catch(x){toast('ملف النسخة غير صالح، ما اتغيّرش حاجة',1)}};r.onerror=()=>toast('تعذّرت قراءة الملف',1);r.readAsText(f)}});
+document.addEventListener('input',e=>{if(e.target.id=='nt'){S.notes[D]=e.target.value;save()}else if(e.target.id=='qs'){S.q[enSel]=e.target.value;save()}});
+$('#f').addEventListener('submit',e=>{e.preventDefault();const o={s:$('#fs').value,t:$('#ft').value.trim(),d:$('#fd').value,m:+$('#fm').value,p:+$('#fp').value,k:$('#fk').value,c:$('#fc').value,st:+$('#fst').value};if(!o.t||!o.d||!(o.m>0))return toast('اكتب اسم الدرس والتاريخ والمدة',1);if(editId){Object.assign(S.tasks.find(x=>x.id==editId),o)}else S.tasks.push({...o,id:Math.max(0,...S.tasks.map(x=>x.id))+1,a:0});save();$('#dlg').close();render();toast('اتحفظت ✅')});
+setInterval(()=>{const e=$('#tmv');if(e&&S.timer)e.textContent=fmt(elapsed())},1000);
+window.addEventListener('error',e=>toast('حصل خطأ: '+e.message,1));
+S=load();save();render();
+
+</script>
+</body>
+</html>
